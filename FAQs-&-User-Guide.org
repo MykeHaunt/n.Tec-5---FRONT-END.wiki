@@ -1,0 +1,184 @@
+n.Tec-5 Web Front-End – Frequently Asked Questions
+
+Introduction to the Project
+
+What is n.Tec-5 Web Front-End? n.Tec Web is an AI-driven automotive tuning interface that provides an interactive, web-based front end for monitoring and controlling a vehicle’s performance system ￼.  The front end delivers a real-time user interface for data visualization, diagnostics, and tuning adjustments.  In other words, it lets you view live sensor data and tweak engine parameters through your web browser.  As described in the project overview, n.Tec Web “integrates real-time sensor data, advanced machine learning decision-making, and interactive front-end controls” ￼.  In practice, this means the interface connects (via WebSocket or REST APIs) to the n.Tec back end, displaying things like temperature and speed, and allowing both automatic (AI-driven) and manual tuning of engine parameters.  The front-end is a modular part of the overall n.Tec-5 system – it focuses on the user interface, while the back end handles the core algorithms and AI models ￼.
+
+For example, the README notes that n.Tec Web is “an AI-driven auto tuning system that integrates real sensor data, advanced AI decision-making, and an interactive web front end” ￼.  Key features include: real sensor integration (reading from a CAN bus or simulation), TensorFlow-based AI tuning, live updates on the interface, and saving calibration parameters in YAML files ￼.  Put simply, n.Tec-5 Front-End is the graphical interface to the n.Tec auto-tuning system, giving users an intuitive way to see what’s happening in the car and adjust settings.
+
+System Requirements
+
+What software and hardware do I need? To run the n.Tec Web front end, you will need a modern computer with the following:
+	•	Operating System: Any OS that supports Python and a Bash shell (Linux or macOS are typical).  The project includes a quick_start.sh script (a Bash shell script), so it’s easiest to use Linux or macOS.  On Windows, you may need to use Git Bash, Cygwin, or Windows Subsystem for Linux (WSL) to run the shell script.
+	•	Python 3: The system is primarily written in Python (about 49% of the code is Python) ￼.  Install Python 3.7 or newer (Python 3.8+ is recommended).  You also need pip (the Python package manager) to install dependencies.
+	•	Web Browser: The front end runs in a web browser. You can use Chrome, Firefox, Edge, or Safari. (No special browser extensions are required.)
+	•	Development Tools: Git (to clone the repository), a text editor or IDE (for reading code), and optionally tools like Visual Studio Code.
+	•	Dependencies: The project likely requires certain Python libraries (e.g. Flask or another web framework, PyYAML, etc.) and Node/JavaScript tools if used.  These will be installed via the provided scripts (see Installation below).
+	•	Optional Hardware: If you want to use real sensor data, you need a CAN-bus interface or equivalent data source.  By default the system can simulate inputs, but for actual deployment you would hook into the car’s CAN network.  The README notes that the front end “reads sensor data via a CAN bus (or simulated if unavailable)” ￼.  No special graphics hardware or database is required, however.
+
+In summary, any relatively recent PC with Python 3 and a web browser should suffice.  Because the code is mostly Python and web files, it should run on Windows (with some shell adjustments), Linux, or macOS ￼.  Make sure you have a working Python and pip installation before proceeding.
+
+How to Set Up the Development Environment
+
+How do I prepare my system to run the project?  Follow these general steps to set up your environment:
+	1.	Install Python 3: If you haven’t already, download and install Python 3.8 or newer from python.org.  During installation, ensure that “Add Python to PATH” is enabled.
+	2.	Install Git: If you don’t have Git, install it (for example, from git-scm.com).  Git is needed to clone the repository.
+	3.	Open a Terminal/Command Prompt: You will need a command-line interface. On Windows, you can use Git Bash or WSL (recommended) to get a Bash shell. On macOS/Linux, the built-in Terminal is fine.
+	4.	Clone the Repository: In your terminal, run a command like:
+
+git clone https://github.com/MykeHaunt/n.Tec-5---FRONT-END.git
+cd n.Tec-5---FRONT-END
+
+This fetches the code to a folder named n.Tec-5---FRONT-END.
+
+	5.	Create a Python Virtual Environment (optional but recommended): To keep dependencies isolated, you can create a virtual environment. Run:
+
+python3 -m venv venv
+source venv/bin/activate    # On Windows use: venv\Scripts\activate
+
+You should now see (venv) in your prompt. This ensures Python packages install in venv rather than globally.
+
+	6.	Install Dependencies: The project may include a requirements.txt or use the quick_start.sh script. The quick start script is designed to install all needed libraries and launch the app ￼. You can run it with:
+
+chmod +x quick_start.sh     # Make sure it’s executable (Linux/macOS)
+./quick_start.sh
+
+If the script runs successfully, it will install Python packages (via pip) and start the development server.
+	•	Windows note: On Windows you might need to run the pip command manually instead of the shell script. If quick_start.sh fails or you prefer manual steps, look for a requirements.txt and run:
+
+pip install -r requirements.txt
+
+Then you would start the server with the appropriate Python command (see “Running the Project Locally” below).
+
+	7.	Verify Setup: If all goes well, the server should start (often on http://localhost:5000 by default). You can then open your browser to that address.  A successful start usually shows a log like “Running on http://127.0.0.1:5000/”.
+
+By following these steps, you set up the code and all necessary tools.  The provided quick-start script simplifies the process, as the README itself recommends running ./quick_start.sh to install dependencies and launch the app quickly ￼.
+
+Step-by-Step Installation Instructions
+	1.	Clone the Repository:
+Open a terminal and execute:
+
+git clone https://github.com/MykeHaunt/n.Tec-5---FRONT-END.git
+
+This creates a directory named n.Tec-5---FRONT-END. Then change into that directory:
+
+cd n.Tec-5---FRONT-END
+
+
+	2.	Create and Activate a Python Virtual Environment (recommended):
+This keeps project dependencies contained. Run:
+
+python3 -m venv venv
+source venv/bin/activate    # (If Windows, use: venv\Scripts\activate)
+
+
+	3.	Install Dependencies:
+	•	Preferred (Quick Start): The project includes a shell script for quick setup. Run:
+
+chmod +x quick_start.sh      # (may require sudo on Linux/macOS)
+./quick_start.sh
+
+This script should download and install required Python packages (and possibly JavaScript dependencies) and then start the server.
+
+	•	Manual (if not using the script): If you encounter issues with the shell script, look for a requirements.txt file in the repo. If present, run:
+
+pip install -r requirements.txt
+
+If the project uses Node tools (less likely given only ~10% JS), you might also see a package.json and would run npm install or yarn install.
+
+	4.	Configure (if needed): Some projects require editing configuration files. Check the repository for any example config files (often in a config/ or settings/ folder). For instance, you might need to specify which port to run on or API endpoints. In n.Tec Web, sensor data mappings might be in a YAML file, but the Quick Start script may handle default configs.
+	5.	Database or External Services: If the front end needs to connect to a database or the back-end server, ensure those are running.  In this project, the front end might simply open ports or connect via APIs. There is no mention of a separate database for the front end.
+	6.	Final Check: Once dependencies are installed, verify that any needed services are running. For example, if the back end is a separate project (n.Tec-5 BACK-END), make sure the back end is started before the front end tries to fetch data.
+
+At this point, your installation should be complete.  If you used the Quick Start, the server is likely already running.  Otherwise, see the next section for how to launch the project.
+
+Explanation of Key Project Files and Folders
+
+Understanding the repository structure helps you know where to find things. The main files and folders are:
+	•	NTec_Web/ – Core Application Code: This folder contains the source code for the web front end.  It likely includes Python scripts for the server (for example a app.py or main.py), HTML templates, CSS files, JavaScript files, and any static assets (images, etc.).  If this is a Flask app, look for subfolders like templates/ (HTML) and static/ (CSS/JS).  This is where the bulk of development happens, so explore this directory to find the main application logic.
+	•	.github/ – GitHub Configuration: This hidden folder usually contains workflow definitions or issue/PR templates. For example, it may have CI/CD pipeline files (like GitHub Actions YAML). Users don’t normally need to modify this, but it’s good to know it exists for project infrastructure.
+	•	README.md – Project Documentation: The Markdown file you are reading (and possibly editing) which describes the project. It contains the overview, features, quick start instructions, etc. Always update this if you add or change major features.
+	•	LICENSE – License File: The project is released under the MIT License ￼. This file contains the full text of that license. It’s a permissive open-source license that allows broad use and modification.
+	•	quick_start.sh – Setup Script: A shell script (Bash) provided by the project to automate setup. When executed, it should install dependencies and launch the development server ￼. You might review it to see exactly what commands it runs.
+	•	requirements.txt (if present) – Python Dependencies: A text file listing all required Python packages. Running pip install -r requirements.txt installs these. Not all projects have this if they use another method (the quick start script might include the install commands directly).
+	•	package.json or yarn.lock (if present) – JavaScript Dependencies: If the front end uses Node.js tools (for bundling, etc.), these files would list those dependencies. Given the language breakdown (only ~10% JS ￼), it may or may not use such tools.
+	•	NTec Combined Documentation.dg – Design/Diagram Document: This seems to be a custom file (perhaps from a diagramming tool). It might contain system architecture or flowcharts. You typically won’t edit this directly unless you have the appropriate tool.
+	•	tests/ (if present) – Automated Tests: Some projects include unit tests under tests/. If you see this folder, it’s where test scripts are located. Running tests can help verify your setup.
+	•	Other common files: Sometimes you’ll find setup.py (for making a Python package), .env.example (example environment variables), or Dockerfile (for containerization). Check the root directory to see if any of these exist.
+
+In summary, the NTec_Web folder is where you’ll do most work (editing code, templates, etc.), while files like README.md, LICENSE, and quick_start.sh help with documentation and setup.  Always read the README.md first – it often points out which files are most important ￼ ￼.
+
+Running the Project Locally
+
+How do I start the development server? After you have installed dependencies, you need to launch the web application so you can view it in your browser. There are a few common ways this might be done, depending on how the project is set up:
+	•	Using the Quick Start Script (recommended): If you ran ./quick_start.sh and it succeeded, it probably already started the server. You should see output like Running on http://127.0.0.1:5000/ or similar in the terminal. If so, open your browser to that URL (commonly http://localhost:5000 or http://127.0.0.1:5000). The main dashboard of the n.Tec front end should appear.
+	•	Manual Python Command: If the quick start did not launch the server, you may need to run a Python command. Common patterns include:
+	•	python -m app or python NTec_Web/app.py or python -m NTec_Web – depending on how the code is structured. Look for a file like app.py, main.py, or a package with an entry point.
+	•	Flask CLI: If the project uses Flask, you might set an environment variable and run flask run. For example:
+
+export FLASK_APP=app.py      # or the appropriate file/path
+flask run
+
+
+	•	Django or Other Framework: If it were Django (though unlikely given the folder names), you would use python manage.py runserver. Check for a manage.py file to confirm.
+
+	•	Check the Terminal Output: Once the server is running, the terminal often prints the URL and port (e.g. * Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)). This is the address to open. By default, it’s usually port 5000 or 8000 unless configured otherwise.
+	•	Open in Browser: Navigate to the indicated address (e.g. http://localhost:5000). You should see the n.Tec Web interface. This may have multiple pages or tabs (e.g. Dashboard, Settings, Real-time View, etc.).
+
+While running locally, any code changes you make may require restarting the server (unless auto-reload is enabled). Watch the terminal for logs and error messages as you interact with the app.  If the page doesn’t load, double-check that no other process (like another web server) is using the same port.  You can usually modify the port in the code or by setting environment variables if needed.
+
+Common Issues and Troubleshooting Tips
+
+Even with correct setup, new users often run into common problems. Here are some issues you may encounter, and tips on how to solve them:
+	•	Script Not Executing (Permission Denied): If you get an error like Permission denied when running ./quick_start.sh, make sure it’s marked executable. Run chmod +x quick_start.sh and try again.
+	•	Command Not Found (python, pip, or git): If your terminal says command not found for python3, pip, or git, install those tools or add them to your PATH. On some systems, you may need to use python instead of python3, or install Python via your OS package manager.
+	•	Windows Shell Issues: On Windows, running Bash scripts can be tricky. If quick_start.sh won’t run, open it in a text editor to see its commands. You can often manually execute the steps: install packages with pip and start the server with Python. Alternatively, use Windows Subsystem for Linux (WSL) or Git Bash to get a Unix-like shell.
+	•	Dependency Errors: If pip install fails with missing packages, it may be due to an older pip version or missing build tools. Try upgrading pip: pip install --upgrade pip. If a package like tensorflow fails to install, ensure you have a supported Python version and enough disk space. Some ML libraries require extra steps.
+	•	Port Already in Use: If you see “Address already in use” when starting the server, it means the default port is taken. You can edit the code or configuration to use a different port (often by passing --port 8000 or modifying a config file).
+	•	Web Page Doesn’t Load: If your browser can’t connect (e.g. “This site can’t be reached”), make sure the server is running and you are using the correct URL (try http://localhost:5000 or http://127.0.0.1:5000). Also check firewall settings if any.
+	•	No Data Displayed: If the interface loads but shows no sensor data, you might not have simulated input or a running back end. Ensure that the back-end (n.Tec-5 BACK-END) is running and sending data, or switch to simulated mode if available. By default the project may simulate sensors, but check any config YAML (like a calibration map or sensor config) for correct paths.
+	•	Errors on Page: Keep an eye on the browser’s developer console (press F12) for JavaScript errors, and the terminal for Python errors. For example, missing static files or template errors will often show up there. The error message can guide you to which file is problematic.
+	•	Unhandled Exceptions: If the server crashes with a Python traceback, read the trace to identify the missing module or bug. Often it’s a simple fix like installing a missing library (pip install <module>) or correcting a typo in the config.
+	•	Version Mismatch: If the code was updated, make sure your local copy is up to date. You can run git pull in the project directory to get the latest changes. Also re-run dependency installs if new libraries were added.
+
+In general, carefully reading error messages is key. The project’s GitHub Issues page is a good place to search for similar problems. If you encounter a new issue, try searching for the exact error text online or in the repository’s Issues section.
+
+How to Contribute
+
+Contributions are welcome! This project uses a standard GitHub workflow. To contribute:
+	1.	Fork the Repository: Click the “Fork” button on the GitHub page to make your own copy.
+	2.	Create a New Branch: In your local clone, create a branch for your feature or bugfix:
+
+git checkout -b my-feature-branch
+
+
+	3.	Make Changes: Edit or add code in the NTec_Web/ directory. For Python code, follow PEP8 style. For HTML/CSS/JS, follow any existing formatting.
+	4.	Test Your Changes: Run the app locally to ensure nothing breaks. Add or run any automated tests if present.
+	5.	Commit and Push: Commit your changes with a clear message, then push to your fork:
+
+git add .
+git commit -m "Add new widget to dashboard"
+git push origin my-feature-branch
+
+
+	6.	Open a Pull Request: Go to the original n.Tec-5 front-end GitHub repo and click “New Pull Request.” Choose your branch and describe your changes. The project maintainers will review your PR.
+	7.	Review and Iterate: You may be asked to make revisions. That’s normal—just push more commits to your branch and the PR will update automatically.
+
+Please ensure any contributions comply with the project’s MIT license ￼ and community standards. Although there isn’t a formal CONTRIBUTING.md file in the repo, a good pull request includes a description, screenshots (if UI changes), and steps to reproduce any new behavior. If you’re fixing a bug, explain how to reproduce it and how your fix solves it.
+
+Note that the project currently has no open issues tagged for contribution, but you can comment on any relevant issue or open a new issue before submitting a major change. Always update the README.md or add documentation for any new feature you add.
+
+Contact / Support Information
+
+If you need help or want to report a bug, the best place is the GitHub repository:
+	•	Issues: Go to the Issues tab of the n.Tec-5 front-end repo and create a new issue. Provide details on your problem or question. The maintainers will see it and respond.
+	•	Discussions: If a discussion section is enabled, you can also ask usage questions there. Otherwise, stick to Issues for specific bugs and feature requests.
+	•	Author Contact: The project owner (MykeHaunt) may have contact info on their GitHub profile, but usually issues are the preferred route. You can also open pull requests for suggested fixes.
+
+Remember that this is an open-source project under the MIT license ￼, so community support comes from volunteers. Be as clear as possible when asking for help.
+
+Finally, keep an eye on the repository for updates and the release version (current release is v1.0 as of Apr 4, 2025 ￼). If you update your local copy (git pull) often, you’ll benefit from the latest fixes and features.
+
+⸻
+
+Sources: The information above is based on the project’s README and documentation. Notably, the README describes n.Tec Web as “an AI-driven auto tuning system” with real sensor integration and an interactive web front end ￼ ￼.  The Quick Start section explicitly tells you to run ./quick_start.sh to install dependencies and start the app ￼. Key content such as feature descriptions and license can be found in the repository’s README and license file ￼ ￼. These citations indicate the official project details and setup instructions.
